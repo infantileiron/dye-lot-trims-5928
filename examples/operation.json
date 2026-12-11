@@ -1,0 +1,8 @@
+{
+  "command": "lock_dye_lot",
+  "payload": {
+    "lot": "D9",
+    "reason": "Dye migration on retained sample"
+  },
+  "expected_generation": 1
+}
