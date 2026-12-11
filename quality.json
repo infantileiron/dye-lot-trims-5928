@@ -54,7 +54,17 @@
         "tests/test_deltas.py::DeltaTests.test_draft_ahead_is_reset_after_publish",
         "tests/test_deltas.py::DeltaTests.test_bad_cursor_and_limit_fail_structurally",
         "tests/test_deltas.py::DeltaTests.test_viewer_cannot_read_draft_metadata",
-        "tests/test_deltas.py::DeltaTests.test_rollback_requires_explicit_existing_target"
+        "tests/test_deltas.py::DeltaTests.test_rollback_requires_explicit_existing_target",
+        "tests/test_tag_books.py::ShelfStatusTests.test_rollback_leaves_drafted_reels_waiting_and_restored_reels_on_the_shelf",
+        "tests/test_tag_books.py::ShelfStatusTests.test_legacy_page_flags_drafted_reel_as_waiting_after_rollback",
+        "tests/test_tag_books.py::BookPagingTests.test_afternoon_book_has_every_reel_once_with_topped_up_old_counts",
+        "tests/test_tag_books.py::BookPagingTests.test_morning_book_still_has_every_reel_once_with_topped_up_old_counts",
+        "tests/test_tag_books.py::BookPagingTests.test_same_generation_same_page_is_stable_and_pages_are_disjoint",
+        "tests/test_tag_books.py::BookPagingTests.test_unpublished_draft_does_not_shift_a_pinned_page",
+        "tests/test_tag_books.py::BookPagingTests.test_retrying_every_page_never_duplicates_a_reel",
+        "tests/test_tag_books.py::BookPagingTests.test_reconnect_reports_both_ways_to_finish_a_book",
+        "tests/test_tag_books.py::BookPagingTests.test_live_book_reports_continue_without_a_choice",
+        "tests/test_tag_books.py::BookPagingTests.test_page_fetch_p95_stays_under_budget_with_four_stickers"
       ]
     },
     {
@@ -155,6 +165,18 @@
     {
       "risk": "游标翻页期间的新变化打乱当前批次复核",
       "test": "tests/test_deltas.py::DeltaTests.test_page_bounds_do_not_move_with_new_writes"
+    },
+    {
+      "risk": "回滚后只看变更高水位，把未回柜的新卷误标成已上柜",
+      "test": "tests/test_tag_books.py::ShelfStatusTests.test_rollback_leaves_drafted_reels_waiting_and_restored_reels_on_the_shelf"
+    },
+    {
+      "risk": "整本签页按历史流水翻页，同一卷重复贴签或漏卷",
+      "test": "tests/test_tag_books.py::BookPagingTests.test_same_generation_same_page_is_stable_and_pages_are_disjoint"
+    },
+    {
+      "risk": "断线重连时旧页与新目录混装成一本",
+      "test": "tests/test_tag_books.py::BookPagingTests.test_reconnect_reports_both_ways_to_finish_a_book"
     }
   ]
 }

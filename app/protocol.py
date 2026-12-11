@@ -50,7 +50,9 @@ def dispatch_get(service, actor, path, query):
         return service.info(actor)
     if path == "/v1/deltas":
         return service.deltas(actor, query_integer(query, "after", 0),
-                              query_integer(query, "ceiling", optional=True), query_integer(query, "limit", 25))
+                              query_integer(query, "ceiling", optional=True), query_integer(query, "limit", 25),
+                              query_integer(query, "generation", optional=True),
+                              query_integer(query, "page", optional=True))
     if path == "/v1/audit":
         return {"events": service.events(actor, query_integer(query, "after", 0))}
     if path == "/v1/measurements":
